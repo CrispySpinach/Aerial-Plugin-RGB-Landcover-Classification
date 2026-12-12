@@ -1,7 +1,4 @@
-target/
-**/target/
-/bin/
-.venv/
-__pycache__/
-*.py[cod]
-models/*.onnx
+# Large exported ONNX weights (keep out of Git)
+*.onnx
+*.pt
+landcover_code.zip
