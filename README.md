@@ -13,7 +13,7 @@ RGB land-cover classification plugin (Module 8) for the Aerial Analytics Platfor
 [![DeepLabV3+](https://img.shields.io/badge/DeepLabV3%2B-segmentation-D2691E?style=for-the-badge&logo=tensorflow&logoColor=white)](https://arxiv.org/abs/1802.02611)
 [![Module 8](https://img.shields.io/badge/Module-8-8B0000?style=for-the-badge&logo=leaflet&logoColor=white)](https://github.com/Lambdasz/Aerial-Analytics-Platform)
 [![Release](https://img.shields.io/github/v/release/Lambdasz/Aerial-Plugin-RGB-Landcover-Classification?style=for-the-badge&color=D2691E&label=release)](https://github.com/Lambdasz/Aerial-Plugin-RGB-Landcover-Classification/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-8B0000?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE.md)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-8B0000?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE.md)
 
 ## Table of Contents
 
@@ -107,4 +107,4 @@ python train.py         # train DeepLabV3+
 
 Copyright © 2026 Lambdaz.
 
-This plugin is licensed under the MIT License. See [LICENSE.md](LICENSE.md).
+This plugin is licensed under the GNU General Public License v3.0 or later. See [LICENSE.md](LICENSE.md).
