@@ -36,7 +36,7 @@ RGB land-cover classification plugin (Module 8) for the Aerial Analytics Platfor
 
 ## Model Requirement
 
-This repository does not contain trained weights or a labelled aerial dataset. Put trained weights at the path given by `weights_path` (default: `models/deeplabv3plus_resnet101.onnx`). The plugin never pretends that an untrained model is ready: inference exits with a structured failure when the weights are missing, and `--healthcheck` reports `unhealthy`.
+This repository does not contain the model weights. The trained model (`deeplabv3plus_resnet101.onnx`, about 237 MB) is listed under `assets:` in `plugin.yaml`, hosted on [HuggingFace](https://huggingface.co/lambdaz2404/aerial-landcover-deeplabv3plus) with a copy on this repository's v1.1.0 release, and pinned by SHA-256. The Aerial Analytics Platform downloads it when you confirm in the Plugin Manager and passes its folder to the plugin as `AAP_PLUGIN_ASSETS_DIR`; the plugin looks there first, then at `weights_path` (default: `models/deeplabv3plus_resnet101.onnx`) in its own folder. The plugin never pretends that an untrained model is ready: inference exits with a structured failure when the weights are missing, and `--healthcheck` reports `unhealthy`.
 
 The ONNX inference code sits behind the optional `onnx` cargo feature. Build with `--features onnx` to enable it.
 
@@ -73,6 +73,10 @@ Outputs are `result.yaml`, `mask.png`, `boundary.geojson`, `class_statistics.jso
 
 Both need trained DeepLabV3+ weights that match the selected backbone and the five output classes.
 
+## Install in the app
+
+Download `rgb-landcover-classification-<version>-linux-x86_64.zip` from this repository's [releases](https://github.com/Lambdasz/Aerial-Plugin-RGB-Landcover-Classification/releases) and choose **Install plugin** in the Plugin Manager of the Aerial Analytics Platform. Then download the model from the plugin's details when the app asks.
+
 ## Build
 
 ```bash
@@ -94,7 +98,7 @@ python export_onnx.py   # export a trained checkpoint to ONNX
 python train.py         # train DeepLabV3+
 ```
 
-`models/*.onnx` is gitignored because a weight file is larger than the GitHub file limit. Add the weights yourself to the path in `weights_path`.
+`models/*.onnx` is gitignored because a weight file is larger than the GitHub file limit. Outside the app, put the weights at the path in `weights_path` or point `AAP_PLUGIN_ASSETS_DIR` at a folder holding `models/deeplabv3plus_resnet101.onnx`.
 
 ## Sibling Plugins
 
