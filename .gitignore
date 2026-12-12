@@ -1,4 +1,6 @@
-# Large exported ONNX weights (keep out of Git)
-*.onnx
-*.pt
-landcover_code.zip
+.venv/
+/target/
+/bin/
+/models/
+/treedet/
+__pycache__/
