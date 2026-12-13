@@ -77,44 +77,44 @@ pub fn calculate_metrics(
 
 /// Pure per-class breakdown with pixel count, percentage, area_m2, and mean confidence.
 pub fn compute_class_statistics(
-    labels: &[u8],
-    confidences: &[f32],
-    analysis_mask: &[bool],
-    gsd_m_per_px: Option<f64>,
-    classes: &[ClassSpec],
+  labels: &[u8],
+  confidences: &[f32],
+  analysis_mask: &[bool],
+  gsd_m_per_px: Option<f64>,
+  classes: &[ClassSpec],
 ) -> Vec<ClassStatistics> {
-    let total = analysis_mask.iter().filter(|&&m| m).count();
-    let gsd_val = gsd_m_per_px.filter(|&g| g > 0.0 && g.is_finite());
+  let total = analysis_mask.iter().filter(|&&m| m).count();
+  let gsd_val = gsd_m_per_px.filter(|&g| g > 0.0 && g.is_finite());
 
-    classes
+  classes
+    .iter()
+    .map(|cls| {
+      let (pixels, conf_sum) = labels
         .iter()
-        .map(|cls| {
-            let (pixels, conf_sum) = labels
-                .iter()
-                .zip(confidences.iter())
-                .zip(analysis_mask.iter())
-                .filter(|&((&lbl, _), &keep)| keep && lbl == cls.id)
-                .fold((0usize, 0.0f64), |(cnt, sum), ((_, &conf), _)| {
-                    (cnt + 1, sum + conf as f64)
-                });
+        .zip(confidences.iter())
+        .zip(analysis_mask.iter())
+        .filter(|&((&lbl, _), &keep)| keep && lbl == cls.id)
+        .fold((0usize, 0.0f64), |(cnt, sum), ((_, &conf), _)| {
+          (cnt + 1, sum + conf as f64)
+        });
 
-            let percent = if total > 0 {
-                round4((pixels as f64 / total as f64) * 100.0)
-            } else {
-                0.0
-            };
-            let area_m2 = gsd_val.map(|g| round4(pixels as f64 * g * g));
-            let mean_confidence = (pixels > 0).then(|| round4(conf_sum / pixels as f64));
+      let percent = if total > 0 {
+        round4((pixels as f64 / total as f64) * 100.0)
+      } else {
+        0.0
+      };
+      let area_m2 = gsd_val.map(|g| round4(pixels as f64 * g * g));
+      let mean_confidence = (pixels > 0).then(|| round4(conf_sum / pixels as f64));
 
-            ClassStatistics {
-                id: cls.id,
-                name: cls.name.clone(),
-                color: cls.color.clone(),
-                pixels,
-                percent,
-                area_m2,
-                mean_confidence,
-            }
-        })
-        .collect()
+      ClassStatistics {
+        id: cls.id,
+        name: cls.name.clone(),
+        color: cls.color.clone(),
+        pixels,
+        percent,
+        area_m2,
+        mean_confidence,
+      }
+    })
+    .collect()
 }

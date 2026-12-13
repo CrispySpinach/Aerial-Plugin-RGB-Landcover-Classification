@@ -65,30 +65,31 @@ pub fn apply_spectral_refinement(
 
 /// Convert CHW probabilities into 1-based class IDs (0 = unclassified below `min_confidence`).
 pub fn apply_confidence_threshold(
-    probs: &[f32],
-    num_classes: usize,
-    hw: usize,
-    min_confidence: f32,
+  probs: &[f32],
+  num_classes: usize,
+  hw: usize,
+  min_confidence: f32,
 ) -> (Vec<u8>, Vec<f32>) {
-    (0..hw)
-        .map(|px| {
-            let (best_c, best_p) = (0..num_classes)
-                .map(|c| (c, probs[c * hw + px]))
-                .fold((0usize, f32::NEG_INFINITY), |(bc, bp), (c, p)| {
-                    if p > bp {
-                        (c, p)
-                    } else {
-                        (bc, bp)
-                    }
-                });
-            let label = if best_p >= min_confidence {
-                (best_c + 1) as u8
-            } else {
-                0
-            };
-            (label, best_p)
-        })
-        .unzip()
+  (0..hw)
+    .map(|px| {
+      let (best_c, best_p) = (0..num_classes).map(|c| (c, probs[c * hw + px])).fold(
+        (0usize, f32::NEG_INFINITY),
+        |(bc, bp), (c, p)| {
+          if p > bp {
+            (c, p)
+          } else {
+            (bc, bp)
+          }
+        },
+      );
+      let label = if best_p >= min_confidence {
+        (best_c + 1) as u8
+      } else {
+        0
+      };
+      (label, best_p)
+    })
+    .unzip()
 }
 
 /// Pure 3x3 majority filter to suppress isolated single-pixel classification speckles.

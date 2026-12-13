@@ -101,9 +101,14 @@ pub fn validate_parameters(raw: &Value) -> Result<ValidatedParams, PluginError> 
         match obj.get(key) {
             None | Some(Value::Null) => Ok(default),
             Some(v) => {
-                let n = v.as_i64().or_else(|| v.as_f64().map(|f| f as i64)).ok_or_else(|| {
-                    PluginError::InvalidParameter(format!("{key} must be a non-negative integer"))
-                })?;
+                let n = v
+                    .as_i64()
+                    .or_else(|| v.as_f64().map(|f| f as i64))
+                    .ok_or_else(|| {
+                        PluginError::InvalidParameter(format!(
+                            "{key} must be a non-negative integer"
+                        ))
+                    })?;
                 if n < 0 {
                     return Err(PluginError::InvalidParameter(format!(
                         "{key} must be non-negative"
